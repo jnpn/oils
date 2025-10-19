@@ -1138,7 +1138,7 @@ def Main(
         loop = main_loop.Headless(cmd_ev, parse_ctx, errfmt)
         try:
             # TODO: What other exceptions happen here?
-            status = loop.Loop()
+            status = loop.Loop() # MARK DEBUG.jnpn
         except util.UserExit as e:
             status = e.status
 

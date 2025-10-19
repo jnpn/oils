@@ -2765,6 +2765,7 @@ class Procs(object):
 
     def DefineShellFunc(self, name, proc):
         # type: (str, value.Proc) -> None
+        import pdb; pdb.set_trace() # DEBUG.jnpn
         self.sh_funcs[name] = proc
 
     def IsShellFunc(self, name):

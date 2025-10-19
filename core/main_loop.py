@@ -219,6 +219,7 @@ def Interactive(
             try:
                 # may raise HistoryError or ParseError
                 result = c_parser.ParseInteractiveLine()
+                import pdb; pdb.set_trace() # DEBUG.jnpn
                 UP_result = result
                 with tagswitch(result) as case:
                     if case(parse_result_e.EmptyLine):
@@ -232,6 +233,7 @@ def Interactive(
                         done = True
                         quit = True
                     elif case(parse_result_e.Node):
+                        import pdb; pdb.set_trace()
                         result = cast(parse_result.Node, UP_result)
                         node = result.cmd
                     else:

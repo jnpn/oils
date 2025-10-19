@@ -881,6 +881,8 @@ class CommandEvaluator(object):
         # type: (VarDecl) -> int
         # x = 'foo' in Hay blocks
 
+        # import pdb; pdb.set_trace()
+
         flags = state.YshDecl
 
         if node.keyword is None:

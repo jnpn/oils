@@ -2459,6 +2459,21 @@ class CommandParser(object):
             p_die("const can't be inside proc or func.  Use var instead.",
                   loc.Word(self.cur_word))
 
+        # DEBUG.jnpn: context aware rule for functiondef
+        #
+        # e.g: var() { ... } need not to be parsed as VarDecl
+        #
+        # we need to peek after self.c_id to discriminate
+        if self.c_id in (Id.KW_Var, Id.KW_Const):  # var ... decl or functiondef
+            keyword_id = self.c_id
+            kw_token = word_.LiteralToken(self.cur_word)
+            self._SetNext()
+            # import pdb; pdb.set_trace()
+            if self.lexer.LookAheadFuncParens(1):
+                # import pdb; pdb.set_trace()
+                print("[warning] defining a function named `var` can be confusing.")
+                return self.ParseFunctionDef()
+
         if self.c_id in (Id.KW_Var, Id.KW_Const):  # var x = 1
             keyword_id = self.c_id
             kw_token = word_.LiteralToken(self.cur_word)
